@@ -12,25 +12,10 @@ import PhonesCategory from "./components/PhonesCategory.jsx";
 import LaptopsCategory from "./components/LaptopsCategory.jsx";
 import TabletsCategory from "./components/TabletsCategory.jsx";
 import UsersListPage from "./pages/UsersListPage.jsx";
-import {AUTH_CHANGED_EVENT} from "./auth/authEvents.js";
-import {useEffect, useState} from "react";
+import {useAuth} from "./auth/useAuth.js";
 
 function App(){
-
-    // const isAuthed = Boolean(localStorage.getItem("token"));
-
-    const [isAuthed, setIsAuthed] = useState(() => Boolean(localStorage.getItem("token")));
-
-    useEffect(() => {
-        const syncAuth = () => setIsAuthed(Boolean(localStorage.getItem("token")));
-
-        window.addEventListener(AUTH_CHANGED_EVENT, syncAuth);
-        window.addEventListener("storage", syncAuth);
-        return () => {
-            window.removeEventListener(AUTH_CHANGED_EVENT, syncAuth);
-            window.removeEventListener("storage", syncAuth);
-        };
-    }, []);
+    const {isAuthed} = useAuth();
 
     return (
         <BrowserRouter>

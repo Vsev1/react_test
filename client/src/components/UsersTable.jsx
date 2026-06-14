@@ -3,12 +3,13 @@ import api from "../api/api.js";
 
 import UserRow from "./UserRow.jsx";
 import UserForm from "./UserForm.jsx";
+import {useAuth} from "../auth/useAuth.js";
 
 function UsersTable(){
 
     const [users, setUsers] = useState([]);
 
-    const user = JSON.parse(localStorage.getItem("user"));
+    const {user} = useAuth();
 
 
     const getUsers = async () => {
@@ -26,6 +27,7 @@ function UsersTable(){
 
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         getUsers();
     }, []);
 

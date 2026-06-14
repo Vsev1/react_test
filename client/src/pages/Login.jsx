@@ -1,10 +1,11 @@
 ﻿import {useState} from "react";
 import {useNavigate} from "react-router-dom";
 import api from "../api/api";
-import {dispatchAuthChanged} from "../auth/authEvents.js";
+import {useAuth} from "../auth/useAuth.js";
 
 function Login() {
     const navigate = useNavigate();
+    const {login} = useAuth();
     const [error, setError] = useState("");
 
     const [form, setForm] = useState({
@@ -26,9 +27,7 @@ function Login() {
         try {
             const {data} = await api.post("/auth/login", form);
 
-            localStorage.setItem("token", data.token);
-            localStorage.setItem("user", JSON.stringify(data.user));
-            dispatchAuthChanged();
+            login(data);
 
             navigate("/");
         } catch (e) {

@@ -1,37 +1,11 @@
 import {Link} from "react-router-dom";
 import NavMenu from "./NavMenu.jsx";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import Auth from "./Auth.jsx";
-import {AUTH_CHANGED_EVENT} from "../auth/authEvents.js";
+import {useAuth} from "../auth/useAuth.js";
 
 function Header() {
-    // const user = JSON.parse(localStorage.getItem("user"));
-
-    const [user, setUser] = useState(() => {
-        try {
-            return JSON.parse(localStorage.getItem("user"));
-        } catch {
-            return null;
-        }
-    });
-
-    useEffect(() => {
-        const syncUser = () => {
-            try {
-                setUser(JSON.parse(localStorage.getItem("user")));
-            } catch {
-                setUser(null);
-            }
-        };
-
-        window.addEventListener(AUTH_CHANGED_EVENT, syncUser);
-        window.addEventListener("storage", syncUser);
-        return () => {
-            window.removeEventListener(AUTH_CHANGED_EVENT, syncUser);
-            window.removeEventListener("storage", syncUser);
-        };
-    }, []);
-
+    const {user} = useAuth();
 
     const [isOpen, setIsOpen] = useState(false);
 

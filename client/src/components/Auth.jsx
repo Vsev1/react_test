@@ -1,15 +1,8 @@
 import {Link} from "react-router-dom";
-import {dispatchAuthChanged} from "../auth/authEvents.js";
+import {useAuth} from "../auth/useAuth.js";
 
 function Auth({user}) {
-
-    const logout = () => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-        dispatchAuthChanged();
-
-        // window.location.reload();
-    };
+    const {logout} = useAuth();
 
     return (
         <>
